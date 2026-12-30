@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function () {
+        var origError = console.error;
+        function isViteWsMessage(value) {
+          var text = typeof value === 'string'
+            ? value
+            : (value && value.message) ? String(value.message) : String(value || '');
+          var lower = text.toLowerCase();
+          return (
+            lower.indexOf('[vite] failed to connect to websocket') !== -1 ||
+            lower.indexOf('websocket closed without opened') !== -1
+          );
+        }
+        console.error = function () {
+          if (arguments.length > 0 && isViteWsMessage(arguments[0])) {
+            return;
+          }
+          return origError.apply(console, arguments);
+        };
+        window.addEventListener('unhandledrejection', function (event) {
+          if (isViteWsMessage(event.reason)) {
+            event.preventDefault();
+          }
+        });
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>CampusGenie — College Campus Assistant</title>
+    <meta name="description" content="CampusGenie is a clean, mobile-friendly college chatbot assistant for navigating courses, campus dining, library hours, and student life." />
+    <meta property="og:title" content="CampusGenie — College Campus Assistant" />
+    <meta property="og:description" content="CampusGenie is a clean, mobile-friendly college chatbot assistant for navigating courses, campus dining, library hours, and student life." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAF9F6] text-[#1A1916] antialiased selection:bg-[#1B4332]/15 selection:text-[#1B4332] dark:bg-[#121413] dark:text-[#F2F0EB] dark:selection:bg-[#52B788]/25 dark:selection:text-[#D8F3DC]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,6 @@
+{
+  "name": "CampusGenie",
+  "description": "CampusGenie is a clean, mobile-friendly college chatbot assistant for navigating courses, campus dining, library hours, and student life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
